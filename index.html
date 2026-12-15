@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="DevKnife: JSON, diff, JWT, regex, encoders, timestamps, cron, hashes, UUIDs, colours and more. Runs in your browser, works offline, sends nothing anywhere.">
+<meta name="theme-color" content="#f6f7fb">
+<meta name="color-scheme" content="light dark">
+<title>DevKnife</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<script>
+  // Apply the saved theme and language before first paint, so nothing flashes.
+  (function () {
+    try {
+      var s = JSON.parse(localStorage.getItem('devknife.v1') || '{}').settings || {};
+      document.documentElement.dataset.theme = s.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (s.lang === 'ar') { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; }
+      else if (s.lang) document.documentElement.lang = s.lang;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu" id="menuBtn" type="button" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="#/" aria-label="DevKnife">
+    <img src="icon.svg" alt="" width="28" height="28">
+    <b>Dev<span>Knife</span></b>
+  </a>
+  <button class="search" id="searchBtn" type="button"></button>
+  <span class="grow"></span>
+  <select id="langSel" class="select lang"></select>
+  <button class="icon-btn" id="themeBtn" type="button"></button>
+</header>
+
+<div class="layout">
+  <aside class="side">
+    <nav id="nav" class="nav"></nav>
+    <p class="privacy small" id="privacy"></p>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <main id="app" class="main" tabindex="-1"></main>
+</div>
+
+<div class="palette" id="palette" hidden role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="pal-box">
+    <input id="palIn" class="input" autocomplete="off" spellcheck="false">
+    <ul id="palList" role="listbox"></ul>
+  </div>
+</div>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script src="lib/encode.js"></script>
+<script src="lib/json.js"></script>
+<script src="lib/diff.js"></script>
+<script src="lib/jwt.js"></script>
+<script src="lib/time.js"></script>
+<script src="lib/cron.js"></script>
+<script src="lib/hash.js"></script>
+<script src="lib/color.js"></script>
+<script src="lib/numbase.js"></script>
+<script src="lib/textcase.js"></script>
+<script src="lib/regex.js"></script>
+<script src="lib/detect.js"></script>
+<script src="i18n.js"></script>
+<script src="ui.js"></script>
+<script src="tools.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
