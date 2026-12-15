@@ -1,0 +1,11 @@
+{
+  "name": "devknife",
+  "version": "1.0.0",
+  "description": "A pocket knife for developers: JSON, diff, JWT, regex, encoders, timestamps, cron, hashes, colors and more. Runs in your browser, works offline, sends nothing anywhere.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "start": "python3 -m http.server 8000"
+  }
+}
