@@ -1,0 +1,13 @@
+{
+  "name": "DevKnife: developer toolbox",
+  "short_name": "DevKnife",
+  "description": "JSON, diff, JWT, regex, encoders, timestamps, cron, hashes, UUIDs and colours. Private and offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c0e13",
+  "theme_color": "#6d4aff",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
